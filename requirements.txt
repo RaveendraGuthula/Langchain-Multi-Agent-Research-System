@@ -19,3 +19,7 @@ lxml>=5.0.0
 
 #Evironment variables
 python-dotenv>=1.0.0
+
+
+# Logging / debugging (optional but recommended)
+rich>=13.7.0
