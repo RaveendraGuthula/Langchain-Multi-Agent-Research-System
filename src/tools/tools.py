@@ -13,10 +13,13 @@ load_dotenv()  # Load environment variables from .env file
 
 travily = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
 
-@tool
+@tool("web_search")
 def web_search(query: str) -> str:
     """
-    Perform a web search using Tavily API and return the results.
+    Search the web using Tavily.
+
+    Args:
+        query: The search query string. This argument is required.
     """
     try:
         results = travily.search(query,max_results=2)  # Adjust max_results as needed
@@ -32,11 +35,15 @@ def web_search(query: str) -> str:
 
 
 
-@tool
+@tool("scrape_url")
 def scrape_url(url: str) -> str:
     """
     Scrape and extract clean readable content from a URL.
     Uses multiple extraction strategies for better reliability.
+
+    Args:
+        url: The URL to scrape. This argument is required.
+
     """
 
     headers = {
